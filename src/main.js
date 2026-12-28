@@ -145,10 +145,12 @@ const SystemFonts = function(options = {}) {
                 path.join(os.homedir(), 'Library', 'Application Support', 'Adobe', 'CoreSync', 'plugins', 'livetype', '.r')
             ];
         } else if (platform === 'windows') {
-            const winDir = process.env.windir || process.env.WINDIR;
+            const winDir = process.env.windir || process.env.WINDIR || process.env.SystemRoot;
+            if (winDir) {
+                directories.push(path.join(winDir, 'Fonts'));
+            }
             directories = [
                 ...directories,
-                path.join(winDir, 'Fonts'),
                 path.join(os.homedir(), 'AppData', 'Local', 'Microsoft', 'Windows', 'Fonts'),
                 path.join(os.homedir(), 'AppData', 'Roaming', 'Adobe', 'CoreSync', 'plugins', 'livetype', 'r')
             ];
